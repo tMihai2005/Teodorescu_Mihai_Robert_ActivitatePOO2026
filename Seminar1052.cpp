@@ -1,5 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS
 #include<iostream>
+#include <fstream>
 using namespace std;
 
 class Telefon {
@@ -14,6 +15,19 @@ private:
 	const int id;
 	static int contor;
 public:
+	Telefon(float rezolutie, float memorie, string model, const char* producator,
+		float pret, int nrAplicatii, const float* memorieAplicatii) :id(contor++) {
+		this->rezolutie = rezolutie;
+		this->memorie = memorie;
+		this->model = model;
+		this->producator = new char[strlen(producator) + 1];
+		strcpy(this->producator, producator);
+		this->pret = pret;
+		this->nrAplicatii = nrAplicatii;
+		this->memorieAplicatii = new float[nrAplicatii];
+		for (int i = 0; i < this->nrAplicatii; i++)
+			this->memorieAplicatii[i] = memorieAplicatii[i];
+	}
 	Telefon() : id(contor++)
 	{
 		this->rezolutie = 5.3;
@@ -29,25 +43,10 @@ public:
 		this->memorieAplicatii[2] = 1.4;
 		this->memorieAplicatii[3] = 1.6;
 		this->memorieAplicatii[4] = 2.4;
-	}
 
-	Telefon(float rezolutie, float memorie, string model, const char* producator,
-		float pret, int nrAplicatii, float* memorieAplicatii) : id(contor++)
-	{
-		this->rezolutie = rezolutie;
-		this->memorie = memorie;
-		this->model = model;
-		this->producator = new char[strlen(producator) + 1];
-		strcpy(this->producator, producator);
-		this->pret = pret;
-		this->nrAplicatii = nrAplicatii;
-		this->memorieAplicatii = new float[this->nrAplicatii];
-		for (int i = 0; i < this->nrAplicatii; i++)
-		{
-			this->memorieAplicatii[i] = memorieAplicatii[i];
-		}
 
 	}
+
 	Telefon(float rezolutie, float memorie) : id(contor++)
 	{
 		this->rezolutie = rezolutie;
@@ -185,7 +184,6 @@ public:
 	}
 
 	//operatorul <<
-
 	friend ostream& operator<<(ostream& out, const Telefon& actual)
 	{
 		out << "Id: " << actual.id << endl;
@@ -197,6 +195,21 @@ public:
 		for (int i = 0; i < actual.nrAplicatii - 1; i++)
 			out << actual.memorieAplicatii[i] << ", ";
 		out << actual.memorieAplicatii[actual.nrAplicatii - 1] << ".";
+		out << endl;
+		return out;
+	}
+
+	//operatorul << fisier
+	friend ofstream& operator<<(ofstream& out, const Telefon& actual)
+	{
+		out << actual.id << endl;
+		out << actual.producator << endl;
+		out << actual.pret << endl;
+		out << actual.memorie << endl;
+		out << actual.nrAplicatii << endl;
+		for (int i = 0; i < actual.nrAplicatii - 1; i++)
+			out << actual.memorieAplicatii[i] << " ";
+		out << actual.memorieAplicatii[actual.nrAplicatii - 1];
 		out << endl;
 		return out;
 	}
@@ -220,6 +233,29 @@ public:
 			delete[] actual.memorieAplicatii;
 		actual.memorieAplicatii = new float[actual.nrAplicatii];
 		cout << "Memorie fiecare aplicatie: ";
+		for (int i = 0; i < actual.nrAplicatii; i++)
+			in >> actual.memorieAplicatii[i];
+		return in;
+	}
+
+	//operator >> fisier
+	friend ifstream& operator>>(ifstream& in, Telefon& actual)
+	{
+		int var;
+		char buffer[20];
+		in >> var;
+		in.getline(buffer, 2);
+		in.getline(buffer, 20);
+		if (actual.producator != 0)
+			delete[] actual.producator;
+		actual.producator = new char[strlen(buffer) + 1];
+		strcpy(actual.producator, buffer);
+		in >> actual.pret;
+		in >> actual.memorie;
+		in >> actual.nrAplicatii;
+		if (actual.memorieAplicatii != 0)
+			delete[] actual.memorieAplicatii;
+		actual.memorieAplicatii = new float[actual.nrAplicatii];
 		for (int i = 0; i < actual.nrAplicatii; i++)
 			in >> actual.memorieAplicatii[i];
 		return in;
@@ -373,6 +409,12 @@ public:
 	void afisareInformatii() {
 		cout << "\n" << this->nume << " are un telefon cu " << this->telefon.memorie << " Giga memorie" << endl;
 	}
+	friend ostream& operator<<(ostream& out, const Student& s)
+	{
+		out << "Nume: " << s.nume << endl;
+		out << "Telefon: " << s.telefon << endl;
+		return out;
+	}
 
 };
 
@@ -384,23 +426,24 @@ public:
 		this->nrPlieri = 2;
 		this->dimensiuneRedusa = 4;
 	}
-	TelefonPliabil(int nrPlieri, float dimensiuneRedusa) : Telefon(1080, 256) {
+	TelefonPliabil(int nrPlieri, float dimensiuneRedusa) :Telefon(1080, 256) {
 		this->nrPlieri = nrPlieri;
 		this->dimensiuneRedusa = dimensiuneRedusa;
 	}
-	TelefonPliabil(int nrPlieri, float dimensiuneRedusa, float rezolutie, float memorie, string model,
-		const char* producator, float pret, int nrAplicatii, float* memorieAplicatii) : Telefon(rezolutie,
-			memorie, model, producator, pret, nrAplicatii, memorieAplicatii) {
+	TelefonPliabil(int nrPlieri, float dimensiuneRedusa, float rezolutie,
+		float memorie, string model, const char* producator,
+		float pret, int nrAplicatii, const float* memorieAplicatii) : Telefon(rezolutie, memorie,
+			model, producator, pret, nrAplicatii, memorieAplicatii) {
 		this->nrPlieri = nrPlieri;
 		this->dimensiuneRedusa = dimensiuneRedusa;
 	}
-	TelefonPliabil(const TelefonPliabil& tp) : Telefon(tp) {
+	TelefonPliabil(const TelefonPliabil& tp) :Telefon(tp) {
 		this->nrPlieri = tp.nrPlieri;
 		this->dimensiuneRedusa = tp.dimensiuneRedusa;
 	}
 	TelefonPliabil& operator=(const TelefonPliabil& tp) {
 		if (this != &tp) {
-			(Telefon)(*this) = (Telefon)tp;
+			(Telefon)*this = (Telefon)tp;
 			this->nrPlieri = tp.nrPlieri;
 			this->dimensiuneRedusa = tp.dimensiuneRedusa;
 		}
@@ -409,45 +452,138 @@ public:
 	~TelefonPliabil() {
 
 	}
+	friend ostream& operator<<(ostream& out, const TelefonPliabil& tp)
+	{
+		out << (Telefon)tp;
+		out << "Nr plieri: " << tp.nrPlieri << endl;
+		out << "Dimensiune: " << tp.dimensiuneRedusa << endl;
+		out << endl;
+		return out;
+	}
+	friend ofstream& operator<<(ofstream& out, const TelefonPliabil& tp)
+	{
+		out << (Telefon)tp;
+		out << tp.nrPlieri << endl;
+		out << tp.dimensiuneRedusa << endl;
+		out << endl;
+		return out;
+	}
 
-	float calculeazaDimensiuneExtinsa() {
+	friend istream& operator>>(istream& in, TelefonPliabil& tp)
+	{
+		cout << "Telefon: ";
+		in >> (Telefon&)tp;
+		cout << "Nr plieri: ";
+		in >> tp.nrPlieri;
+		cout << "Dimensiune: ";
+		in >> tp.dimensiuneRedusa;
+		return in;
+
+	}
+	friend ifstream& operator>>(ifstream& in, TelefonPliabil& tp)
+	{
+		in >> (Telefon&)tp;
+		in >> tp.nrPlieri;
+		in >> tp.dimensiuneRedusa;
+		return in;
+	}
+
+	int getNrPlieri()
+	{
+		return this->nrPlieri;
+	}
+	void setNrPlieri(int nrPlieri)
+	{
+		if (nrPlieri >= 0)
+			this->nrPlieri = nrPlieri;
+		else this->nrPlieri = 0;
+	}
+	operator int()
+	{
+		return this->nrPlieri;
+	}
+
+	float calculeazaDimensiuneExtinsa()
+	{
 		return this->dimensiuneRedusa * (this->nrPlieri + 1);
 	}
+	bool operator>=(const TelefonPliabil& tp)
+	{
 
-	bool operator>=(const TelefonPliabil& tp) {
 		return (this->nrPlieri >= tp.nrPlieri);
 	}
+	static void citireVectorTelefoane(const char* filename, int& numarTelefoane,TelefonPliabil** tp) {
+		ifstream fisier(filename, ios::in);
+		numarTelefoane = 0;
+		while (!fisier.eof()) {
+			numarTelefoane += 1;
+			TelefonPliabil* aux = new TelefonPliabil[numarTelefoane];
+			for (int i = 0; i < numarTelefoane - 1; i++)
+				aux[i] = (*tp)[i];
+			fisier >> aux[numarTelefoane-1];
+			if (*tp)
+				delete[] * tp;
+			*tp = aux;
+		}
+		fisier.close();
+	}
 };
-
 void main() {
-	//Telefon t;
-	//Telefon t2(6.3, 512);
-	//Telefon t3 = t;
-	//float a = 6.3;
-	//int b = (int)a;
-	//float memorieMedie;
-	//memorieMedie = (float)t;//cast explicit
-	//t3 = t--;
-	//t3 = --t;
-	///*cin >> t;*/
-	//cout << t;
-	//cout << "Pret per aplicatii: " << t3() << endl;
-	//cout << " Pret cu tva per aplicatie: " << t3(0.21f) << endl;
-	//cout << " Pret cu discount per aplicatie: " << t3(21);
-
-	//if (t == t2) {
-	//	cout << endl << "Telefoane asemanatoare." << endl;
-	//}
-	//else {
-	//	cout << endl << "Telefoane diferite." << endl;
-	//}
-	TelefonPliabil tp1;
-	TelefonPliabil tp2(1, 6);
-	TelefonPliabil tp3 = tp1;
-	tp3 = tp1;
-	cout<<tp3<<endl;
-	cout << "Dimensiune extinsa: " << tp2.calculeazaDimensiuneExtinsa();
-	if (tp1 >= tp2)
-		cout << "Tp1 mai mare" << endl;
-	else cout << "Tp2 mai mare";
+	//	Telefon t;
+	//	Telefon t2(6.3, 512);
+	//	Telefon t3 = t;
+	//	float a = 6.3;
+	//	int b = (int)a;
+	//	float memorieMedie;
+	//	memorieMedie = (float)t;//cast explicit
+	//	t3 = t--;
+	//	t3 = --t;
+	//	/*cin >> t;*/
+	//	cout << t;
+	//	cout << "Pret per aplicatii: " << t3() << endl;
+	//	cout << " Pret cu tva per aplicatie: " << t3(0.21f) << endl;
+	//	cout << " Pret cu discount per aplicatie: " << t3(21);
+	//
+	//	if (t == t2) {
+	//		cout << endl << "Telefoane asemanatoare." << endl;
+	//	}
+	//	else {
+	//		cout << endl << "Telefoane diferite." << endl;
+	//	}
+	//TelefonPliabil tp1;
+	//TelefonPliabil tp2(1, 6);
+	//TelefonPliabil tp3 = tp1;
+	//tp3 = tp1;
+	//cout << tp2;
+	//TelefonPliabil tp4;
+	///*cin >> tp4;
+	//cout << tp4<<endl;*/
+	//int nr = (int)tp1;
+	//cout << nr;
+	//Student s1("Alex", tp2);
+	//cout << s1 << endl;
+	//cout << "Dimensiune Extinsa: " << tp2.calculeazaDimensiuneExtinsa() << endl;
+	//tp1.setNrPlieri(0);
+	//if (tp1 >= tp2)
+	//	cout << "Tp1 mai mare" << endl;
+	//else cout << "tp2 este mai mare" << endl;
+	//ofstream fisier("fisier.txt", ios::ate);
+	//Telefon t(5.2, 16);
+	//fisier << t;
+	//ifstream fisier1("fisier.txt", ios::in);
+	//Telefon t1;
+	//fisier1 >> t1;
+	//cout << t1;
+	//ofstream fisier2("telefonPliabil.txt", ios::app);
+	//TelefonPliabil tp1(2, 3, 123, 45, "P30", "Huawei", 6000, 2, new float[2] {4.6, 7.8});
+	//fisier2 << tp1;
+	//ifstream fisier3("telefonPliabil.txt", ios::in);
+	//TelefonPliabil tp2;
+	//fisier3 >> tp2;
+	//cout << tp2;
+	TelefonPliabil* tp=NULL;
+	int nrTelefoane=0;
+	TelefonPliabil::citireVectorTelefoane("telefonPliabil.txt",nrTelefoane,&tp);
+	for (int i = 0; i < nrTelefoane; i++)
+		cout << tp[i];
 }
