@@ -3,7 +3,13 @@
 #include<fstream>
 using namespace std;
 
-class Telefon {
+class Dispozitiv {
+public:
+	virtual float pretPerMemorie() = 0;
+	virtual void afisareDescriere() = 0;
+};
+
+class Telefon : public Dispozitiv{
 private:
 	float rezolutie;
 	float memorie;
@@ -127,6 +133,12 @@ public:
 	{
 		return this->producator;
 	}
+
+	float getMemorie() const
+	{
+		return this->memorie;
+	}
+
 	void setProducator(const char* producator)
 	{
 		delete[] this->producator;
@@ -403,7 +415,7 @@ public:
 			fis.read((char*)this->memorieAplicatii, this->nrAplicatii * sizeof(float));
 		}
 	}
-	void afisare() {
+	void afisareDescriere() {
 		cout << "Rezolutie: " << this->rezolutie << "\n";
 		cout << "Memorie: " << this->memorie << "\n";
 		cout << "Model: " << this->model << "\n";
@@ -432,6 +444,11 @@ public:
 		producator = new char[strlen(producatorNou) + 1];
 		strcpy_s(producator, strlen(producatorNou) + 1, producatorNou);
 	}
+
+	virtual float pretPerMemorie() {
+		return this->pret / this->memorie;
+	}
+
 	friend class Student;
 };
 
@@ -629,15 +646,104 @@ public:
 
 		fisier.close();
 	}
+	float pretPerMemorie(){
+		return (this->getPret()+10*this->nrPlieri)/(this->getMemorie());
+	}
+
+	void afisareDescriere() {
+		cout << "Telefon pliabil: " << this->nrPlieri << ' ' << this->dimensiuneRedusa << '\n';
+	}
+};
+
+void afiseazaPretPerMemorie(Dispozitiv* p) {
+	cout << "Pretul per memorie este de: " << p->pretPerMemorie() << '\n';
+}
+
+class Smartphone : public Telefon {
+private:
+	float reducere;
+public:
+	Smartphone(float reducere) : Telefon(500, 16.0, "Vechi", "Huawei", 4000, 3, new float[3] {1, 2, 3}) {
+		this->reducere = reducere;
+	}
+
+	float pretPerMemorie() {
+		return (this->getPret() - this->reducere) / (this->getMemorie());
+	}
+
+	void afisareDescriere() {
+		cout << "Smartphone cu reducere: " << this->reducere << '\n';
+	}
+};
+
+class Corporatist {
+private:
+	int nrDispozitive;
+	Dispozitiv** dispozitive;
+public:
+	Corporatist() {
+		nrDispozitive = 0;
+		dispozitive == NULL;
+	}
+
+	Corporatist operator+=(Dispozitiv* tlf) {
+		this->nrDispozitive++;
+		Dispozitiv** aux = new Dispozitiv * [this->nrDispozitive];
+		for (int i = 0; i < this->nrDispozitive - 1; i++)
+			aux[i] = this->dispozitive[i];
+		aux[this->nrDispozitive - 1] = tlf;
+		if (this->dispozitive!=NULL)
+			delete[] this->dispozitive;
+		this->dispozitive = aux;
+		return *this;
+	}
+
+	void afiseazaInventar() {
+		cout << nrDispozitive << '\n';
+		for (int i = 0; i < this->nrDispozitive; i++) {
+			cout << i + 1 << ' ';
+			this->dispozitive[i]->afisareDescriere();
+			cout << '\n';
+		}
+	}
+};
+
+class Laptop : public Dispozitiv {
+private:
+	int nrTaste;
+	float dimensiuneEcran;
+public:
+	Laptop() {
+		this->nrTaste = 94;
+		this->dimensiuneEcran = 16.0;
+	}
+	float pretPerMemorie() {
+		return 0.75f;
+	}
+	void afisareDescriere() {
+		cout << "Laptop: " << nrTaste << ' ' << dimensiuneEcran << '\n';
+	}
 };
 
 void main() {
-	/*fstream fisierb("fisierb.txt", ios::out|ios::binary);
-	Telefon t1(16.2,32,"iPhone 16", "Apple",6000,2,new float[2]{4.6,7.8});
-	t1.scrieInFisierBinar(fisierb);
-	fisierb.close();*/
-	fstream fisierc("fisierb.txt", ios::in | ios::binary);
-	Telefon t;
-	t.citireDinFisierBinar(fisierc);
-	cout << t;
+	Telefon* p1 = new Telefon(380, 16.0, "Nou", "Apple", 4000, 2, new float[2] {3, 2});
+	Telefon* p2 = new TelefonPliabil(2, 6.5, 380, 16, "Pliabil", "Samsung", 4000, 2, new float[2] {4, 3});
+	Telefon* p3 = new Smartphone(1000);
+	//cout << p1->pretPerMemorie() << ' ' << p2->pretPerMemorie();
+
+	//afiseazaPretPerMemorie(p1);
+	//afiseazaPretPerMemorie(p2);
+	//afiseazaPretPerMemorie(p3);
+
+	Dispozitiv* d= new Smartphone(375);
+
+	Corporatist c;
+	c += p1;
+	c += p2;
+	c += p3;
+	c += d;
+	c += new Laptop();
+
+	p2->afisareDescriere();
+	c.afiseazaInventar();
 }
