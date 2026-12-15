@@ -139,13 +139,16 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="Curs05.cpp" />
-    <ClCompile Include="Curs08.cpp" />
-    <ClCompile Include="Seminar02.cpp" />
+    <ClCompile Include="AngajatFisiereText.cpp" />
+    <ClCompile Include="ContBancarFisiereBinare.cpp" />
+    <ClCompile Include="Curs5.cpp" />
+    <ClCompile Include="Curs8.cpp" />
+    <ClCompile Include="ProdusMosteniri.cpp" />
+    <ClCompile Include="Seminar2.cpp" />
     <ClCompile Include="Seminar1051.cpp" />
     <ClCompile Include="Seminar1052.cpp" />
-    <ClCompile Include="Tema01.2.cpp" />
-    <ClCompile Include="Tema01.cpp" />
+    <ClCompile Include="ProgramDeTest2.cpp" />
+    <ClCompile Include="ProgramDeTest1.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

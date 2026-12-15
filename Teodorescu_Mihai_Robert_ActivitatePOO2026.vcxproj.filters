@@ -15,25 +15,34 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="Tema01.cpp">
+    <ClCompile Include="ProgramDeTest1.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Seminar02.cpp">
+    <ClCompile Include="Seminar2.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Tema01.2.cpp">
+    <ClCompile Include="ProgramDeTest2.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Seminar1051.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Curs05.cpp">
+    <ClCompile Include="Curs5.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Curs08.cpp">
+    <ClCompile Include="Curs8.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Seminar1052.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ProdusMosteniri.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="AngajatFisiereText.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="ContBancarFisiereBinare.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
