@@ -140,15 +140,22 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="AngajatFisiereText.cpp" />
+    <ClCompile Include="Carte.cpp" />
     <ClCompile Include="ContBancarFisiereBinare.cpp" />
     <ClCompile Include="Curs5.cpp" />
     <ClCompile Include="Curs8.cpp" />
+    <ClCompile Include="Fractie.cpp" />
+    <ClCompile Include="Masina.cpp" />
+    <ClCompile Include="Produs.cpp" />
     <ClCompile Include="ProdusMosteniri.cpp" />
     <ClCompile Include="Seminar2.cpp" />
     <ClCompile Include="Seminar1051.cpp" />
     <ClCompile Include="Seminar1052.cpp" />
     <ClCompile Include="ProgramDeTest2.cpp" />
     <ClCompile Include="ProgramDeTest1.cpp" />
+    <ClCompile Include="Student.cpp" />
+    <ClCompile Include="Temperatura.cpp" />
+    <ClCompile Include="TutorialPOO_Email.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

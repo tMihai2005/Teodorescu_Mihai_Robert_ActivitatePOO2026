@@ -28,8 +28,8 @@
 //
 //	//CONSTRUCTOR FARA PARAMETRI
 //	Angajat() {
-//		this->nume = new char[strlen("Iancu") + 1];
-//		strcpy(this->nume, "Iancu");
+//		this->nume = new char[strlen("Alin") + 1];
+//		strcpy(this->nume, "Alin");
 //		this->nrLuni = 4;
 //		this->oreLucrate = new int[this->nrLuni];
 //		this->oreLucrate[0] = 40;
@@ -221,7 +221,7 @@
 //
 //void main() {
 //		int ore[] = { 40, 35, 42 };
-//		Angajat a1("Sorău", 3, ore, 30, 50.0, 8.5);
+//		Angajat a1("Sorau", 3, ore, 30, 50.0, 8.5);
 //		Manager m1("Rasta", 3, ore, 30, 60.0, 9.5, 25000.0, 5);
 //
 //		// 1. Citire din fisier text

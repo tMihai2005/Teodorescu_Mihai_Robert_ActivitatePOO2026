@@ -14,7 +14,7 @@
 //	//CONSTRUCTOR FARA PARAMETRI
 //public:
 //	ContBancar() :idCont(nrConturi++) {
-//		this->titularCont = "Iancu Lopiră";
+//		this->titularCont = "Iancu";
 //		this->nrTranzactii = 3;
 //		this->istoricTranzactii = new double[this->nrTranzactii];
 //		this->istoricTranzactii[0] = 12.8;
