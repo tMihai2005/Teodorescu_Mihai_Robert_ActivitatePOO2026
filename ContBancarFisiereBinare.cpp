@@ -83,9 +83,9 @@
 //		this->titularCont = aux;
 //
 //		fis.read((char*)&this->nrTranzactii, sizeof(this->nrTranzactii));
-//		if (this->istoricTranzactii != nullptr) {
+//		if (this->istoricTranzactii != 0) {
 //			delete[] this->istoricTranzactii;
-//			this->istoricTranzactii = nullptr;
+//			this->istoricTranzactii = 0;
 //		}
 //
 //		if (this->nrTranzactii > 0) {
