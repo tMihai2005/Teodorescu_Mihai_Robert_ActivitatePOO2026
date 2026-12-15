@@ -221,8 +221,8 @@
 //
 //void main() {
 //		int ore[] = { 40, 35, 42 };
-//		Angajat a1("Sorau", 3, ore, 30, 50.0, 8.5);
-//		Manager m1("Rasta", 3, ore, 30, 60.0, 9.5, 25000.0, 5);
+//		Angajat a1("Ioana", 3, ore, 30, 50.0, 8.5);
+//		Manager m1("Luca", 3, ore, 30, 60.0, 9.5, 25000.0, 5);
 //
 //		// 1. Citire din fisier text
 //		ifstream fin("date_firma.txt", ios::in);
