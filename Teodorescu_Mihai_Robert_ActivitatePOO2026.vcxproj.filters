@@ -66,5 +66,8 @@
     <ClCompile Include="Temperatura.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Concert.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
 </Project>

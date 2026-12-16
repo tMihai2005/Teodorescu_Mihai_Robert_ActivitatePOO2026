@@ -141,6 +141,7 @@
   <ItemGroup>
     <ClCompile Include="AngajatFisiereText.cpp" />
     <ClCompile Include="Carte.cpp" />
+    <ClCompile Include="Concert.cpp" />
     <ClCompile Include="ContBancarFisiereBinare.cpp" />
     <ClCompile Include="Curs5.cpp" />
     <ClCompile Include="Curs8.cpp" />
